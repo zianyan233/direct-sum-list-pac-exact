@@ -1,0 +1,17 @@
+$ python3 --version
+Python 3.15.2
+$ PYTHONHASHSEED=0 python3 verification/verify.py
+fiber exhaustion: 7665 family pairs; 147456 exact fiber comparisons
+pseudocube peeling vs exhaustive subfamilies: 2044 cases
+non-box witness: rank 1 × rank 1 gives rank 3; fixed-factor lifts preserve rank
+Bayes: binary-ternary box, n=0, k=5: risk=1/6, bound=1/6
+Bayes: binary-ternary box, n=1, k=5: risk=1/8, bound=1/8
+Bayes: binary-ternary box, n=2, k=5: risk=3/32, bound=3/32
+Bayes: two non-boxes, n=0, k=3: risk=2/3, bound=1/4
+Bayes: two non-boxes, n=1, k=3: risk=19/48, bound=3/16
+Bayes: two non-boxes, n=2, k=3: risk=47/192, bound=9/64
+Bayes: fixed factor, n=0, k=2: risk=1/3, bound=1/3
+Bayes: fixed factor, n=1, k=2: risk=1/4, bound=1/4
+Bayes: fixed factor, n=2, k=2: risk=3/16, bound=3/16
+PASS: all deterministic exact checks
+exit=0

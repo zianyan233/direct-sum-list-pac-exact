@@ -1,0 +1,17 @@
+Lean toolchain: leanprover/lean4:v4.36.0
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+$ lake build
+✔ [1422/1424] Built ListProduct (3.3s)
+Build completed successfully (1424 jobs).
+$ lake env lean Audit.lean
+'ListProduct.fiber_zip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.largeFibers_zip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.witness_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.rich_product_fixed_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.rich_product_fixed_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.product_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.closed_eq_open_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.witness_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.paired_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListProduct.rich_of_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

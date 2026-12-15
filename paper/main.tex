@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ds}{\operatorname{DS}}
+\newcommand{\fib}{\operatorname{Fib}}
+\newcommand{\K}{\operatorname{K}}
+
+\title{Minimum PAC list size is multiplicative under Cartesian products}
+\author{Lane 20 research sprint}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Hanneke, Moran, and Waknine ask in COLT 2024 how the minimum list size
+for distribution-free PAC learning behaves under a Cartesian product of
+two concept classes. For nonempty classes on nonempty domains, we show
+that it is exactly the product of the two minimum list sizes. The key is
+to multiply closed coordinate fibers of finite Daniely--Shalev-Shwartz
+witnesses, retaining neighbors that change only one factor. We also give
+a direct expected-error lower bound for arbitrary joint prediction lists.
+\end{abstract}
+
+\section{Question and answer}
+Let $\C_i\subseteq Y_i^{X_i}$ be classes of total, single-label functions.
+Write $\K(\C_i)$ for the least positive $k$ for which $\C_i$ admits a
+distribution-free realizable $k$-list PAC learner, or $\infty$ if none
+exists. Predictions are lists of labels, with loss one when the true
+label is not in the list. A learner need not be proper.
+The product $\C_1\otimes\C_2$ consists of the concepts
+$(x_1,x_2)\mapsto(c_1(x_1),c_2(x_2))$. In particular, its training examples
+are i.i.d. from a joint distribution, but the two inputs within an
+example need not be independent. We answer Open Question 4 in
+Hanneke, Moran, and Waknine~\cite{hmw}, \S3.2, also given as Open Question 5 in
+the companion paper~\cite{companion}, Appendix C.2.
+
+\begin{theorem}\label{thm:main}
+If both classes and both instance spaces are nonempty and
+$\K(\C_i)=k_i<\infty$, then
+\[
+\boxed{\K(\C_1\otimes\C_2)=k_1k_2.}
+\]
+If one factor has no finite list size and the other class and instance
+space are nonempty, the product has no finite list size. If a class or
+instance space is empty, then there are no realizable product
+distributions and the minimum is $1$ whenever one-label predictions are
+defined. In particular, this holds in the empty cases covered by the
+question's assumption that both factor minima exist.
+\end{theorem}
+
+For the upper bound, train the two component learners on projected
+samples and return the Cartesian product of their lists. On any query, a
+miss occurs exactly when at least one of the component predictions
+misses. Under a realizable joint distribution, each marginal is
+realizable: every finite marginal sample is the projection of a joint
+sample, and joint consistency implies marginal consistency. Hence the
+expected-error curves of the two learners add to an upper bound; under
+the high-probability convention, use component tolerances
+$(\epsilon/2,\delta/2)$ and a union bound. Neither argument uses
+independence between components. The output has exactly $k_1k_2$ labels.
+
+\clearpage
+\section{The lower bound}
+For a finite, nonempty family of words $U\subseteq A^d$, a word $u\in U$,
+and coordinate $j$, put
+\[
+\fib_j(U,u)=\{u'\in U : u'_i=u_i\text{ for every }i\ne j\}.
+\]
+Members other than $u$ differ from $u$ at coordinate $j$ and are its
+$j$-neighbors. At fixed off-coordinate entries, different words have
+different $j$-labels. A class has $\ds_{\ell}$ dimension at least $d$ iff
+its trace on some $d$ distinct points contains a nonempty finite family
+all of whose closed fibers have size at least $\ell+1$.
+Charikar and Pabbaraju~\cite{cp}, Definition 4 and Theorems 1--2,
+characterize $\ell$-list learnability ($\ell\ge 1$) by finiteness of this
+dimension. Their version using a finite subfamily of concepts agrees
+with the finite trace-family version: select one realizing concept for
+each trace in the family. Distinct input points are automatic for any
+positive neighbor requirement, because a repeated point could not
+change in just one of its occurrences.
+
+A witness can be shortened to any subset of its coordinates. Indeed,
+lift any projected word to an original word. In a retained coordinate,
+its original fiber projects injectively into the new fiber, because all
+original fiber words differ only in that retained coordinate. Thus an
+infinite dimension gives such finite witnesses at every length.
+
+\begin{lemma}[Coordinate-fiber product]\label{lem:fiber}
+For $U\subseteq A^d$, $V\subseteq B^d$ finite and nonempty, write $u\bowtie v$
+for the word with $i$th label $(u_i,v_i)$ and $U\bowtie V$ for the family
+of all such words. Then
+\[
+\fib_j(U\bowtie V,u\bowtie v)
+  =\fib_j(U,u)\bowtie\fib_j(V,v).
+\]
+Consequently, if the factors have at least $a$ and $b$ words in each
+closed fiber respectively, then the product has at least $ab$.
+\end{lemma}
+\begin{proof}
+A pair label at any $i\ne j$ is unchanged if and only if both components
+are unchanged. Zipping is injective, so sizes multiply. Equivalently,
+given $a-1$ and $b-1$ neighbors respectively, changing both components
+gives $(a-1)(b-1)$ neighbors, changing only the first gives $a-1$,
+and changing only the second gives $b-1$. The three disjoint families
+total $ab-1$ neighbors.
+\end{proof}
+
+Suppose first that $k_1,k_2>1$. For each $i$, minimality and the
+characterization give $\ds_{k_i-1}(\C_i)=\infty$. Fix any length $d$ and
+choose witnesses $U$ and $V$ on tuples $(x_j)_j$ and $(y_j)_j$. Their
+zipped words are realized by product concepts on the distinct input pairs
+$z_j=(x_j,y_j)$. By Lemma~\ref{lem:fiber}, their closed fibers have size
+at least $k_1k_2$. As $d$ was arbitrary,
+$\ds_{k_1k_2-1}(\C_1\otimes\C_2)=\infty$. The same witnesses rule out
+every positive list size less than $k_1k_2$, by monotonicity in the size
+requirement.
+
+If $k_1=1<k_2$, fix a first instance $x_0$ and a concept $c_0\in\C_1$.
+On the tuples of pairs $(x_0,y_j)$ the fixed first trace
+$(c_0(x_0),\ldots,c_0(x_0))$ has closed fibers of size one, requiring
+neither shattering nor an infinite first instance space. Pair it with
+each second-factor witness. Its product fibers still have size at least
+$k_2$. The case $k_2=1<k_1$ follows by fixing the second factor; if both
+equal one, the upper bound attains the smallest legal size. The same
+fixed-factor construction transfers obstructions at every finite list
+size from an unlearnable factor. If a class or domain is empty, no
+realizable joint distribution exists; for nonempty product domains with
+factor minima defined, the factor label spaces are nonempty and a
+one-label list rule exists. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\paragraph{Agnostic interpretation.}
+For total classes in the Charikar--Pabbaraju model, the feasible list
+sizes in the realizable and agnostic settings coincide by their
+characterization. Thus the same minimum holds there as well. This is
+not a claim that the union bound on absolute marginal losses gives an
+agnostic excess-loss guarantee.
+
+\clearpage
+\section{Independent adversarial check: unrestricted joint lists}
+We can prove the necessity of large lists directly for the witness
+families just constructed. Suppose a nonempty finite witness on $d$
+distinct product inputs has every closed fiber of size at least $M$. Put
+the uniform prior on its trace words and give each word a realizing
+concept. Independently draw $n$ training inputs and a query uniformly
+with replacement from the $d$ inputs. Give an oracle learner all true
+labels except the query label on the event the query input was never
+sampled. Its information includes the training labels, and the
+posterior is uniform on a single closed fiber. The correct label at the
+query is uniform over at least $M$ distinct labels, so any list of at
+most $k$ labels hits with conditional probability at most $k/M$.
+Randomization and nonrectangular lists cannot improve this bound.
+Consequently every learner has Bayes error at least
+\[
+\bigl(1-1/d\bigr)^n \bigl(1-k/M\bigr),\qquad k<M.
+\]
+A maximum over target concepts is at least this prior average. For
+every $n\ge1$ choose a witness of length $d=2n$; the unseen probability
+is at least $1/2$ by a union bound. With $M=k_1k_2$, this gives a positive
+lower bound independent of $n$. It disproves vanishing expected error
+and also PAC learnability, since a high-probability PAC guarantee
+implies expected error at most $\epsilon+\delta$. This argument gives
+the lower bound from the witness construction without relying on the
+necessity half of the characterization on the product class.
+
+\paragraph{Verification scope.}
+The Python replay checks exact finite fibers on thousands of family
+pairs, compares fiber peeling with exhaustive subfamily search, and
+enumerates Bayes risks using all joint-list predictions through
+posterior label counts. Lean 4 with Mathlib checks the new
+finite-fiber identity, its lift to unbounded dimension, and the
+obstructions including the fixed-factor cases. The external
+list-learnability characterization is cited, not formalized.
+
+\begin{thebibliography}{9}
+\bibitem{hmw}
+S. Hanneke, S. Moran, and T. Waknine.
+\newblock Open problem: Direct Sums in Learning Theory.
+\newblock COLT 2024, PMLR 247:5325--5329.
+\newblock \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Proceedings}.
+
+\bibitem{companion}
+S. Hanneke, S. Moran, and T. Waknine.
+\newblock List Sample Compression and Uniform Convergence.
+\newblock COLT 2024, PMLR 247:2360--2388.
+\newblock \href{https://proceedings.mlr.press/v247/hanneke24b.html}{Proceedings}.
+
+\bibitem{cp}
+M. Charikar and C. Pabbaraju.
+\newblock A Characterization of List Learnability.
+\newblock STOC 2023, pp.~1713--1726.
+\newblock \href{https://doi.org/10.1145/3564246.3585190}{DOI} and
+\href{https://arxiv.org/pdf/2211.04956v2}{full version}.
+\end{thebibliography}
+\end{document}
