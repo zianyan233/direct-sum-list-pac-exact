@@ -1,5 +1,7 @@
 # Minimum PAC list size is multiplicative
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554466.svg)](https://doi.org/10.5281/zenodo.25554466)
+
 An independent answer to [Hanneke, Moran & Waknine, COLT 2024, Open Question 4](https://proceedings.mlr.press/v247/hanneke24c/hanneke24c.pdf#page=3).
 
 For nonempty total concept classes on nonempty instance spaces, if the
