@@ -6,6 +6,8 @@ authors:
   - name: "Lane 20 research sprint"
 version: "1.0.0"
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25554466"
+url: "https://doi.org/10.5281/zenodo.25554466"
 license: MIT
 references:
   - type: conference-paper
